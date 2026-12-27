@@ -1,0 +1,5 @@
+sarvamai
+langgraph
+langchain
+langchain-sarvam>=0.2.1
+langchain_core
