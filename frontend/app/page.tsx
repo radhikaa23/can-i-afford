@@ -1,69 +1,22 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, BadgeIndianRupee, Goal, ShieldCheck, Sparkles, WalletCards } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="min-h-screen overflow-hidden bg-[#f5f7f9] text-[#1d2938]">
+      <nav className="mx-auto flex max-w-[1180px] items-center justify-between px-5 py-5 sm:px-8">
+        <Link href="/" className="flex items-center gap-2.5"><span className="grid size-9 place-items-center rounded-xl bg-[#19795f] text-white"><WalletCards size={18} /></span><span className="text-[14px] font-bold tracking-tight">Can I Afford?</span></Link>
+        <div className="flex items-center gap-2"><Link href="/login" className="rounded-xl px-3.5 py-2 text-[11px] font-semibold text-[#667386] hover:bg-white">Log in</Link><Link href="/signup" className="rounded-xl bg-[#19795f] px-4 py-2.5 text-[11px] font-semibold text-white shadow-sm hover:bg-[#14664f]">Create account</Link></div>
+      </nav>
+      <section className="mx-auto grid max-w-[1180px] items-center gap-10 px-5 pb-16 pt-10 sm:px-8 md:grid-cols-[1.05fr_.95fr] md:pb-24 md:pt-16">
+        <div><div className="inline-flex items-center gap-2 rounded-full border border-[#dce9e2] bg-white px-3 py-1.5 text-[10px] font-semibold text-[#397961]"><Sparkles size={12} /> A calmer way to make money decisions</div><h1 className="mt-5 max-w-[590px] text-[42px] font-bold leading-[1.05] tracking-[-.06em] sm:text-[56px]">Feel clearer about <span className="text-[#258064]">what you can afford.</span></h1><p className="mt-5 max-w-[500px] text-[13px] leading-7 text-[#728092]">Keep your income, spending, budgets, and savings goals together in a private space built for everyday decisions.</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/signup" className="inline-flex items-center gap-2 rounded-xl bg-[#19795f] px-5 py-3 text-[12px] font-semibold text-white shadow-sm hover:bg-[#14664f]">Get started <ArrowRight size={15} /></Link><Link href="/login" className="rounded-xl border border-[#dce3e9] bg-white px-5 py-3 text-[12px] font-semibold text-[#59677a] hover:bg-[#fbfcfd]">I already have an account</Link></div><div className="mt-6 flex items-center gap-2 text-[10px] text-[#8793a1]"><ShieldCheck size={14} className="text-[#41866d]" />Your financial records stay protected by your account.</div></div>
+        <div className="relative mx-auto w-full max-w-[510px]"><div className="absolute -left-12 top-12 size-36 rounded-full bg-[#dff0e8] blur-3xl" /><div className="absolute -right-8 bottom-0 size-36 rounded-full bg-[#ece9f8] blur-3xl" /><div className="relative rounded-[25px] border border-[#e2e8ed] bg-white p-5 shadow-[0_22px_70px_rgba(32,50,65,.11)] sm:p-6"><div className="flex items-center justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[.12em] text-[#9aa4b0]">Your money overview</p><p className="mt-1 text-[13px] font-bold">A more useful snapshot</p></div><span className="grid size-9 place-items-center rounded-xl bg-[#eef6f2] text-[#347c64]"><BadgeIndianRupee size={18} /></span></div><div className="mt-5 grid grid-cols-2 gap-3"><PreviewMetric label="Income" value="Your data" color="green" /><PreviewMetric label="Spending" value="Your data" color="rose" /></div><div className="mt-3 rounded-2xl border border-[#edf0f3] p-4"><div className="flex items-center justify-between"><div><p className="text-[10px] font-semibold">Savings goals</p><p className="mt-1 text-[9px] text-[#929caa]">Track progress at your pace</p></div><Goal size={16} className="text-[#8174bc]" /></div><div className="mt-4 h-2 rounded-full bg-[#f0f1f3]"><div className="h-full w-[58%] rounded-full bg-[#8b80c4]" /></div><p className="mt-2 text-right text-[9px] text-[#a0a8b2]">Example layout</p></div><div className="mt-3 flex items-center gap-2 rounded-xl bg-[#f7faf8] p-3 text-[9px] leading-4 text-[#75887e]"><ShieldCheck size={14} className="shrink-0 text-[#47866e]" />This preview contains no real financial figures.</div></div></div>
+      </section>
+      <section className="border-y border-[#e7ebef] bg-white/70"><div className="mx-auto grid max-w-[1180px] gap-3 px-5 py-8 sm:grid-cols-3 sm:px-8"><Feature icon={WalletCards} title="See the full picture" detail="Income, expenses, and budget usage in one clear dashboard." /><Feature icon={Goal} title="Make progress visible" detail="Keep savings targets and deadlines easy to follow." /><Feature icon={Sparkles} title="Get thoughtful guidance" detail="An assistant designed to explain options and ask before changes." /></div></section>
+      <footer className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 px-5 py-6 text-[9px] text-[#9aa4b0] sm:px-8"><span>Can I Afford? · Personal finance workspace</span><span className="flex items-center gap-1.5"><ShieldCheck size={12} />Protected account access</span></footer>
+    </main>
   );
 }
+
+function PreviewMetric({ label, value, color }: { label: string; value: string; color: "green" | "rose" }) { return <div className="rounded-2xl border border-[#edf0f3] p-3.5"><p className="text-[9px] font-semibold text-[#8995a3]">{label}</p><p className={`mt-2 text-[17px] font-bold ${color === "green" ? "text-[#388467]" : "text-[#bc7666]"}`}>{value}</p></div>; }
+function Feature({ icon: Icon, title, detail }: { icon: typeof WalletCards; title: string; detail: string }) { return <div className="flex gap-3 rounded-2xl border border-[#ebeff2] bg-white p-4"><span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f1f6f3] text-[#387c65]"><Icon size={16} /></span><div><p className="text-[11px] font-bold">{title}</p><p className="mt-1 text-[9px] leading-5 text-[#8994a2]">{detail}</p></div></div>; }

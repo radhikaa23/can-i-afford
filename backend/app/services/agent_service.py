@@ -69,6 +69,9 @@ class AgentServiceResponse(BaseModel):
     error: Optional[Dict[str, Any]] = None
     requires_approval: bool = False
     requires_clarification: bool = False
+    persistence_status: str | None = None
+    persisted_action: Dict[str, Any] | None = None
+    pending_approval_id: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -224,6 +227,18 @@ class AgentService:
         return self._handle_new_conversation(
             graph, bound_user_id, thread_id, cleaned_message
         )
+
+    def get_workflow_state(self, user_id: str, conversation_id: str) -> Dict[str, Any]:
+        """Return checkpointed workflow state only when its owner matches."""
+        try:
+            graph = self._get_graph(_validate_non_empty(user_id, "user_id"))
+            thread_id = _validate_non_empty(conversation_id, "conversation_id")
+            state = get_graph_state(graph, thread_id)
+            if state and state.get("user_id") not in (None, user_id):
+                return {}
+            return state
+        except Exception:  # noqa: BLE001
+            return {}
 
     # ------------------------------------------------------------------
     # Graph construction

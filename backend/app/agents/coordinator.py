@@ -257,6 +257,20 @@ def create_coordinator_node(context_tools: list[StructuredTool]) -> Callable[[Fi
         user_messages = [m for m in messages if isinstance(m, HumanMessage)]
         latest_user_content = user_messages[-1].content if user_messages else ""
 
+        # Clear purchase questions can go straight to the specialist. This
+        # avoids a second sequential model round trip while preserving the
+        # purchase agent's own financial-context lookup and analysis.
+        if _is_clear_purchase_request(latest_user_content):
+            return {
+                "intent": "purchase",
+                "active_agent": "purchase_advisor",
+                "next_action": _next_action_for_intent("purchase", False),
+                "required_data": [],
+                "missing_data": [],
+                "updated_at": _now_iso(),
+                "workflow_status": "running",
+            }
+
         # ------------------------------------------------------------------
         # STEP 1: Fetch financial context BEFORE the clarification decision
         # ------------------------------------------------------------------
@@ -338,6 +352,16 @@ def create_coordinator_node(context_tools: list[StructuredTool]) -> Callable[[Fi
         return update
 
     return coordinator_node
+
+
+def _is_clear_purchase_request(message: str) -> bool:
+    """Recognize explicit purchase/affordability requests for fast routing."""
+    cleaned = message.casefold()
+    purchase_terms = (
+        "afford", "buy ", "purchase", "laptop", "phone", "mobile", "car ",
+        "bike", "motorcycle", "emi", "loan", "down payment", "installment",
+    )
+    return any(term in cleaned for term in purchase_terms)
 
 
 # ---------------------------------------------------------------------------
